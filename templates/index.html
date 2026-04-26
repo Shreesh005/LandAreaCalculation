@@ -26,11 +26,13 @@
         <div class="card">
             <h2>Triangle ADB</h2>
 
+            
+
             <label>AB (units)</label>
-            <input type="number" step="any" name="AB" required>
+            <input type="number" step="any" name="AB" value="{{ AB if AB else '' }}" required>
 
             <label>AD (units)</label>
-            <input type="number" step="any" name="AD" required>
+            <input type="number" step="any" name="AD" value="{{ AD if AD else '' }}" required>
         </div>
 
         <!-- DIAGONAL -->
@@ -38,20 +40,23 @@
             <h2>Diagonal</h2>
 
             <label>BD (units)</label>
-            <input type="number" step="any" name="BD" required>
+            <input type="number" step="any" name="BD" value="{{ BD if BD else '' }}" required>
 
             <p class="hint">Common side for both triangles</p>
         </div>
+
+        
 
         <!-- TRIANGLE 2 -->
         <div class="card">
             <h2>Triangle BDC</h2>
 
             <label>BC (units)</label>
-            <input type="number" step="any" name="BC" required>
+            <input type="number" step="any" name="BC" value="{{ BC if BC else '' }}" required>
 
             <label>CD (units)</label>
-            <input type="number" step="any" name="CD" required>
+            <input type="number" step="any" name="CD" value="{{ CD if CD else '' }}" required>
+
         </div>
 
         <button type="submit">Calculate Area</button>
@@ -59,10 +64,19 @@
     </form>
 
     {% if message %}
-        <div class="result">{{ message }}</div>
+        <div class="result" id="result-box">
+        {{ message }}
+        </div>
     {% endif %}
 
 </div>
-
+<script>
+    window.onload = function () {
+        const result = document.getElementById("result-box");
+        if (result) {
+            result.scrollIntoView({ behavior: "smooth" });
+        }
+    };
+</script>
 </body>
 </html>
