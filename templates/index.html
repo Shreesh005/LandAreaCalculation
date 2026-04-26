@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Land Area Calculator</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='CSS/style.css') }}">
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>🌾 Land Area Calculator</h1>
+    <p class="subtitle">Simple method using diagonal split</p>
+
+    <!-- IMAGE -->
+    <div class="diagram">
+        <img src="{{ url_for('static', filename='images/image.png') }}" alt="Land diagram">
+    </div>
+
+    <form action="/calculate" method="POST">
+
+        <!-- TRIANGLE 1 -->
+        <div class="card">
+            <h2>Triangle ADB</h2>
+
+            <label>AB (units)</label>
+            <input type="number" step="any" name="AB" required>
+
+            <label>AD (units)</label>
+            <input type="number" step="any" name="AD" required>
+        </div>
+
+        <!-- DIAGONAL -->
+        <div class="card highlight">
+            <h2>Diagonal</h2>
+
+            <label>BD (units)</label>
+            <input type="number" step="any" name="BD" required>
+
+            <p class="hint">Common side for both triangles</p>
+        </div>
+
+        <!-- TRIANGLE 2 -->
+        <div class="card">
+            <h2>Triangle BDC</h2>
+
+            <label>BC (units)</label>
+            <input type="number" step="any" name="BC" required>
+
+            <label>CD (units)</label>
+            <input type="number" step="any" name="CD" required>
+        </div>
+
+        <button type="submit">Calculate Area</button>
+
+    </form>
+
+    {% if message %}
+        <div class="result">{{ message }}</div>
+    {% endif %}
+
+</div>
+
+</body>
+</html>
