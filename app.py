@@ -32,9 +32,14 @@ def calculate():
     total = area1 + area2
 
     return render_template(
-        "index.html",
-        message=f"✅ Total Area: {total:.2f} square units"
-    )
+    "index.html",
+    message=f"✅ Total Area: {total:.2f} square units",
+    AB=AB,
+    AD=AD,
+    BD=BD,
+    BC=BC,
+    CD=CD
+)
 
 if __name__ == "__main__":
     app.run(debug=True)
